@@ -5,7 +5,6 @@ const MIN_AUTHOR_LENGTH = 2;
 const MIN_CONTENT_LENGTH = 5;
 const TOPICS = ["React", "JavaScript", "UI/UX", "Chia sẻ học tập"];
 
-// Chuẩn hóa chuỗi: lọc thẻ HTML, gộp khoảng trắng thừa, cắt khoảng trắng 2 đầu
 function sanitizeText(rawText) {
   return rawText
     .replace(/<[^>]*>/g, "")
@@ -13,7 +12,6 @@ function sanitizeText(rawText) {
     .trim();
 }
 
-// Xác thực dữ liệu đã được làm sạch
 function validatePostData(cleanAuthor, cleanContent) {
   const nextErrors = {};
 
