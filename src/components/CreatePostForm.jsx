@@ -81,7 +81,6 @@ function CreatePostForm({ onAddPost }) {
     <section className="post-form-card">
       <div className="form-header-row">
         <h2>Tạo bài viết mới</h2>
-        <span className="form-hint">Controlled Form + Sanitize & Validate</span>
       </div>
 
       <form onSubmit={handleSubmit} className="post-form" noValidate>
