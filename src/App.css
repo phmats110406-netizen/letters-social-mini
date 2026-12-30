@@ -1,0 +1,286 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f5f6fa;
+  color: #222;
+}
+
+.container {
+  max-width: 1400px;
+  margin: auto;
+  padding: 90px 5% 40px;
+}
+
+/* TIEU DE */
+.header {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.header h1 {
+  color: #2563eb;
+  font-size: 42px;
+  margin: 0;
+}
+
+.header p {
+  color: #777;
+  font-size: 17px;
+}
+
+/* BO CUC CHINH */
+.shop-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 350px;
+  gap: 25px;
+  align-items: start;
+}
+
+/* SAN PHAM */
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.section-heading h2 {
+  margin-bottom: 5px;
+}
+
+.section-heading p {
+  color: #777;
+  margin-top: 0;
+}
+
+.section-heading span {
+  color: #2563eb;
+  font-weight: bold;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  align-items: stretch;
+}
+
+.product-card {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+  display: flex;
+  flex-direction: column;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+}
+
+.badge {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 6px 10px;
+  background: #dbeafe;
+  color: #2563eb;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+.product-card h3 {
+  font-size: 17px;
+  line-height: 1.5;
+  min-height: 50px;
+}
+
+.desc {
+  color: #777;
+  font-size: 13px;
+  line-height: 1.6;
+  min-height: 42px;
+}
+
+.price {
+  color: #e11d48;
+  font-size: 18px;
+  font-weight: bold;
+  margin-top: auto;
+}
+
+.btn-select {
+  width: 100%;
+  min-height: 45px;
+  padding: 12px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.btn-select:hover {
+  background: #1d4ed8;
+}
+
+/* GIO HANG BEN PHAI */
+.cart-section {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+  position: sticky;
+  top: 20px;
+}
+
+.cart-section h2 {
+  color: #2563eb;
+  font-size: 21px;
+  margin-top: 0;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #eee;
+}
+
+.cart-section h3 {
+  font-size: 15px;
+}
+
+.summary {
+  background: #eff6ff;
+  padding: 12px;
+  border-radius: 8px;
+  margin: 15px 0;
+}
+
+.summary p {
+  font-size: 14px;
+}
+
+.total-price {
+  display: block;
+  color: #e11d48;
+  font-size: 19px;
+  margin-top: 8px;
+}
+
+/* DANH SACH GIO HANG */
+.cart-list {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 8px;
+  margin-bottom: 8px;
+  border: 1px solid #eee;
+  border-radius: 8px;
+}
+
+.cart-info {
+  min-width: 0;
+}
+
+.cart-info strong {
+  font-size: 13px;
+}
+
+.cart-info p {
+  color: #777;
+  font-size: 12px;
+}
+
+.cart-actions {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.cart-actions strong {
+  font-size: 12px;
+}
+
+.quantity {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.quantity button {
+  width: 25px;
+  height: 25px;
+  border: none;
+  background: #dbeafe;
+  color: #2563eb;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.btn-remove {
+  display: block;
+  margin-top: 8px;
+  border: none;
+  background: #fee2e2;
+  color: #dc2626;
+  padding: 5px 9px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.empty {
+  color: #888;
+  text-align: center;
+  padding: 20px 5px;
+  font-size: 13px;
+}
+
+/* XOA GIO HANG */
+.btn-clear {
+  width: 100%;
+  padding: 12px;
+  background: #ef4444;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.btn-clear:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* TABLET */
+@media (max-width: 900px) {
+  .shop-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .cart-section {
+    position: static;
+  }
+}
+
+/* DIEN THOAI */
+@media (max-width: 600px) {
+  .container {
+    padding: 30px 4%;
+  }
+
+  .header h1 {
+    font-size: 32px;
+  }
+
+  .product-grid {
+    grid-template-columns: 1fr;
+  }
+}
