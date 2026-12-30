@@ -1,140 +1,90 @@
 import { useState } from "react";
 
-const MAX_CONTENT_LENGTH = 250;
-const MIN_AUTHOR_LENGTH = 2;
-const MIN_CONTENT_LENGTH = 5;
 const TOPICS = ["React", "JavaScript", "UI/UX", "Chia sẻ học tập"];
 
-function sanitizeText(rawText) {
-  return rawText
-    .replace(/<[^>]*>/g, "")
-    .replace(/[ \t]+/g, " ")
-    .trim();
-}
-
-function validatePostData(cleanAuthor, cleanContent) {
-  const nextErrors = {};
-
-  if (!cleanAuthor) {
-    nextErrors.author = "Vui lòng nhập tên tác giả.";
-  } else if (cleanAuthor.length < MIN_AUTHOR_LENGTH) {
-    nextErrors.author = `Tên tác giả phải có ít nhất ${MIN_AUTHOR_LENGTH} ký tự.`;
-  }
-
-  if (!cleanContent) {
-    nextErrors.content = "Nội dung bài viết không được để trống.";
-  } else if (cleanContent.length < MIN_CONTENT_LENGTH) {
-    nextErrors.content = `Nội dung bài viết cần tối thiểu ${MIN_CONTENT_LENGTH} ký tự.`;
-  } else if (cleanContent.length > MAX_CONTENT_LENGTH) {
-    nextErrors.content = `Nội dung không được vượt quá ${MAX_CONTENT_LENGTH} ký tự.`;
-  }
-
-  return nextErrors;
-}
-
-function CreatePostForm({ onAddPost }) {
-  const [formData, setFormData] = useState({
-    author: "",
-    topic: "React",
-    content: "",
-  });
-  const [errors, setErrors] = useState({});
-
-  const isOverLimit = formData.content.length > MAX_CONTENT_LENGTH;
-
-  function handleFieldChange(field, value) {
-    setFormData((prev) => ({ ...prev, [field]: value }));
-    if (errors[field]) {
-      setErrors((prev) => ({ ...prev, [field]: "" }));
-    }
-  }
+function CreatePostForm({ onAddPost, defaultAuthor = "" }) {
+  const [author, setAuthor] = useState(defaultAuthor);
+  const [topic, setTopic] = useState("JavaScript");
+  const [content, setContent] = useState("");
+  const [error, setError] = useState("");
 
   function handleSubmit(e) {
     e.preventDefault();
+    const cleanAuthor = (author || defaultAuthor).trim();
+    const cleanContent = content.trim();
 
-    const cleanAuthor = sanitizeText(formData.author);
-    const cleanContent = sanitizeText(formData.content);
-
-    const validationErrors = validatePostData(cleanAuthor, cleanContent);
-    if (Object.keys(validationErrors).length > 0) {
-      setErrors(validationErrors);
+    if (!cleanAuthor) {
+      setError("Vui lòng nhập tên tác giả.");
+      return;
+    }
+    if (!cleanContent) {
+      setError("Vui lòng nhập nội dung bài viết.");
       return;
     }
 
     onAddPost({
       author: cleanAuthor,
-      topic: formData.topic,
+      topic,
       content: cleanContent,
     });
 
-    setFormData({
-      author: "",
-      topic: "React",
-      content: "",
-    });
-    setErrors({});
+    setContent("");
+    setError("");
   }
 
   return (
-    <section className="post-form-card">
-      <div className="form-header-row">
+    <form className="create-post-card" onSubmit={handleSubmit}>
+      <div className="create-post-head">
         <h2>Tạo bài viết mới</h2>
+        <span className="char-counter">{content.length}/250</span>
       </div>
 
-      <form onSubmit={handleSubmit} className="post-form" noValidate>
-        <div className="form-group">
-          <label htmlFor="author">Tên tác giả</label>
+      <div className="create-post-grid">
+        <label className="field-group">
+          <span>Tên tác giả</span>
           <input
-            id="author"
             type="text"
+            value={author}
+            onChange={(e) => setAuthor(e.target.value)}
             placeholder="Nhập họ tên của bạn..."
-            value={formData.author}
-            onChange={(e) => handleFieldChange("author", e.target.value)}
-            className={errors.author ? "input-error" : ""}
           />
-          {errors.author && <small className="error-text">{errors.author}</small>}
-        </div>
+        </label>
 
-        <div className="form-group">
-          <label htmlFor="topic">Chủ đề</label>
-          <select
-            id="topic"
-            value={formData.topic}
-            onChange={(e) => handleFieldChange("topic", e.target.value)}
-          >
+        <label className="field-group">
+          <span>Chủ đề</span>
+          <select value={topic} onChange={(e) => setTopic(e.target.value)}>
             {TOPICS.map((item) => (
               <option key={item} value={item}>
                 {item}
               </option>
             ))}
           </select>
-        </div>
+        </label>
+      </div>
 
-        <div className="form-group">
-          <div className="label-with-counter">
-            <label htmlFor="content">Nội dung bài viết</label>
-            <span className={`char-counter ${isOverLimit ? "over-limit" : ""}`}>
-              {formData.content.length}/{MAX_CONTENT_LENGTH}
-            </span>
-          </div>
-          <textarea
-            id="content"
-            rows="3"
-            placeholder="Bạn đang nghĩ gì về buổi học hôm nay?"
-            value={formData.content}
-            onChange={(e) => handleFieldChange("content", e.target.value)}
-            className={errors.content || isOverLimit ? "input-error" : ""}
-          />
-          {errors.content && (
-            <small className="error-text">{errors.content}</small>
-          )}
-        </div>
+      <label className="field-group">
+        <span>Nội dung bài viết</span>
+        <textarea
+          rows={4}
+          maxLength={250}
+          value={content}
+          onChange={(e) => setContent(e.target.value)}
+          placeholder="Bạn đang nghĩ gì về buổi học hôm nay?"
+        />
+      </label>
 
-        <div className="form-actions">
-          <button type="submit">Đăng bài</button>
-        </div>
-      </form>
-    </section>
+      {error && (
+        <p className="form-error" role="alert">
+          {error}
+        </p>
+      )}
+
+      <div className="create-post-actions">
+        <button type="submit" className="btn-primary">
+          Đăng bài
+        </button>
+      </div>
+    </form>
   );
 }
 
